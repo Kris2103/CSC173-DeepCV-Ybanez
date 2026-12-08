@@ -43,9 +43,11 @@ def main():
         # Initialize the pose detection model
         detector = PoseDetector()
 
-        # Set the window size
-        cv2.namedWindow("Formly", cv2.WINDOW_NORMAL)
-        cv2.resizeWindow("Formly", 1000, 550)
+        # Create a window that keeps the original aspect ratio
+        cv2.namedWindow(
+            "Formly",
+            cv2.WINDOW_NORMAL | cv2.WINDOW_KEEPRATIO
+        )
 
         print("Formly started successfully!")
         print("Press Q or ESC to exit.")
@@ -256,13 +258,33 @@ def main():
                     # Reset the timer for the next screenshot
                     screenshot_time = None
 
-            # Show the final output
-            cv2.imshow("Formly", display_frame)
+            # Resize the output to fit the screen
+            h, w = display_frame.shape[:2]
 
+            scale = min(1000 / w, 650 / h, 1.0)
+
+            preview = cv2.resize(
+                display_frame,
+                (int(w * scale), int(h * scale)),
+                interpolation=cv2.INTER_AREA
+            )
+
+            # Show the final output
+            cv2.imshow("Formly", preview)
+            
             key = cv2.waitKey(1) & 0xFF
 
             # Press Q or ESC to exit
             if key in (ord("q"), ord("Q"), 27):
+                break
+
+            # Stop the program when the window is closed
+            try:
+                if cv2.getWindowProperty(
+                    "Formly", cv2.WND_PROP_VISIBLE
+                ) < 1:
+                    break
+            except cv2.error:
                 break
 
             # Press S to start the screenshot countdown
