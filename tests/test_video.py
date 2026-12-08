@@ -70,7 +70,25 @@ def main():
                 0.7, (255, 255, 255), 2
             )
 
-            cv2.imshow("Formly - Video Test", frame)
+            # Resize the preview to fit the screen
+            height, width = frame.shape[:2]
+
+            max_width = 1000
+            max_height = 650
+
+            scale = min(
+                max_width / width,
+                max_height / height,
+                1.0
+            )
+
+            display_frame = cv2.resize(
+                frame,
+                (int(width * scale), int(height * scale)),
+                interpolation=cv2.INTER_AREA
+            )
+
+            cv2.imshow("Formly - Video Test", display_frame)
 
             key = cv2.waitKey(1) & 0xFF
 
