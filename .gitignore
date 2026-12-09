@@ -29,3 +29,7 @@ data/
 # Operating system files
 .DS_Store
 Thumbs.db
+# Generated feature datasets
+results/*_features.csv
+results/*_features_failures.csv
+results/dataset_split.csv
