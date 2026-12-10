@@ -1,0 +1,5 @@
+Metric,Keras,NumPy,Difference
+Accuracy (%),62.5,62.5,0.0
+Precision (%),62.5,62.5,0.0
+Recall (%),62.5,62.5,0.0
+F1-score (%),62.5,62.5,0.0

@@ -1,0 +1,175 @@
+{
+    "project": "Formly",
+    "model_name": "Cleaned 3D MLP",
+    "model_version": "1.0",
+    "framework": {
+        "training": "TensorFlow/Keras",
+        "local_inference": "NumPy",
+        "tensorflow_version": "2.21.0",
+        "numpy_version": "2.4.6"
+    },
+    "architecture": {
+        "type": "Multilayer Perceptron",
+        "input_features": 40,
+        "hidden_layers": [
+            64,
+            32
+        ],
+        "hidden_activation": "relu",
+        "output_neurons": 1,
+        "output_activation": "sigmoid",
+        "trainable_parameters": 4737
+    },
+    "dataset": {
+        "name": "A Multi-View Raw Video Dataset of Seven Fitness Exercises with Good/Bad Form Labels",
+        "source": "https://data.mendeley.com/datasets/kgbb3yn47p/3",
+        "doi": "10.17632/kgbb3yn47p.3",
+        "license": "CC BY 4.0",
+        "exercises": [
+            "Bodyweight Squat",
+            "Standing Dumbbell Shoulder Press"
+        ],
+        "camera_views": [
+            "front",
+            "side",
+            "diagonal"
+        ],
+        "original_videos": 300,
+        "excluded_training_videos": 10,
+        "training_videos": 158,
+        "validation_videos": 48,
+        "testing_videos": 84,
+        "training_participants": 14,
+        "validation_participants": 4,
+        "testing_participants": 7,
+        "split_method": "Subject-based splitting",
+        "cleaning_method": "Removed exact duplicate training recordings with conflicting quality labels"
+    },
+    "feature_extraction": {
+        "pose_estimator": "MediaPipe Pose Landmarker",
+        "representation": "3D world landmarks",
+        "joint_count": 8,
+        "statistics": [
+            "min",
+            "max",
+            "mean",
+            "std",
+            "range"
+        ],
+        "standard_deviation_ddof": 0,
+        "sampling_fps": 10,
+        "maximum_frame_dimension": 640,
+        "minimum_landmark_visibility": 0.5,
+        "aggregation": "Whole-video statistics",
+        "feature_columns": [
+            "left_knee_min",
+            "left_knee_max",
+            "left_knee_mean",
+            "left_knee_std",
+            "left_knee_range",
+            "right_knee_min",
+            "right_knee_max",
+            "right_knee_mean",
+            "right_knee_std",
+            "right_knee_range",
+            "left_hip_min",
+            "left_hip_max",
+            "left_hip_mean",
+            "left_hip_std",
+            "left_hip_range",
+            "right_hip_min",
+            "right_hip_max",
+            "right_hip_mean",
+            "right_hip_std",
+            "right_hip_range",
+            "left_elbow_min",
+            "left_elbow_max",
+            "left_elbow_mean",
+            "left_elbow_std",
+            "left_elbow_range",
+            "right_elbow_min",
+            "right_elbow_max",
+            "right_elbow_mean",
+            "right_elbow_std",
+            "right_elbow_range",
+            "left_shoulder_min",
+            "left_shoulder_max",
+            "left_shoulder_mean",
+            "left_shoulder_std",
+            "left_shoulder_range",
+            "right_shoulder_min",
+            "right_shoulder_max",
+            "right_shoulder_mean",
+            "right_shoulder_std",
+            "right_shoulder_range"
+        ]
+    },
+    "preprocessing": {
+        "missing_values": "Median imputation",
+        "feature_scaling": "StandardScaler",
+        "fitted_on": "Cleaned training dataset only"
+    },
+    "training": {
+        "random_seed": 42,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss_function": "Binary Cross-Entropy",
+        "batch_size": 16,
+        "maximum_epochs": 50,
+        "actual_epochs": 27,
+        "best_epoch": 17,
+        "early_stopping_monitor": "val_loss",
+        "early_stopping_patience": 10,
+        "training_time_seconds": 14.078463283998644
+    },
+    "classification": {
+        "threshold": 0.5,
+        "class_labels": {
+            "0": "Good Form",
+            "1": "Bad Form"
+        }
+    },
+    "validation_results": {
+        "accuracy": 0.625,
+        "precision": 0.625,
+        "recall": 0.625,
+        "f1_score": 0.625,
+        "loss": 0.6711447834968567,
+        "correct_predictions": 30,
+        "total_predictions": 48,
+        "confusion_matrix": [
+            [
+                15,
+                9
+            ],
+            [
+                9,
+                15
+            ]
+        ]
+    },
+    "inference_verification": {
+        "matching_predictions": 48,
+        "total_predictions": 48,
+        "agreement_percentage": 100.0,
+        "maximum_preprocessing_difference": 0.0,
+        "maximum_probability_difference": 1.1920928955078125e-07,
+        "mean_probability_difference": 2.4990489677634287e-08
+    },
+    "model_selection": {
+        "primary_criterion": "Highest validation F1-score",
+        "secondary_criterion": "Lowest validation loss",
+        "total_experiments": 8
+    },
+    "testing_status": "Not yet evaluated",
+    "limitations": [
+        "Limited number of training and validation participants",
+        "Moderate validation classification performance",
+        "Performance varies across camera views",
+        "3D landmarks are estimated rather than measured",
+        "Model trained on whole-video statistical features",
+        "Live movement windows require separate evaluation",
+        "Repeated validation-based model selection may introduce bias",
+        "Not intended as a standalone exercise safety assessment"
+    ]
+}

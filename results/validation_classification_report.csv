@@ -1,0 +1,6 @@
+,precision,recall,f1-score,support
+Good Form,0.625,0.625,0.625,24.0
+Bad Form,0.625,0.625,0.625,24.0
+accuracy,0.625,0.625,0.625,0.625
+macro avg,0.625,0.625,0.625,48.0
+weighted avg,0.625,0.625,0.625,48.0

@@ -1,0 +1,4 @@
+View,Videos,Correct,Accuracy (%),Precision (%),Recall (%),F1-score (%)
+front,16,12,75.0,75.0,75.0,75.0
+diagonal,16,10,62.5,62.5,62.5,62.5
+side,16,8,50.0,50.0,50.0,50.0
