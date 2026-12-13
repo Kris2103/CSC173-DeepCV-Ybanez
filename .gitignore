@@ -41,3 +41,4 @@ results/*_3d_features_failures.csv
 
 # Dataset quality report
 results/duplicate_video_report.csv
+results/*_repetition_diagnostic.csv

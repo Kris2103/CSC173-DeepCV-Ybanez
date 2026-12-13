@@ -1,6 +1,10 @@
 import numpy as np
 
-from angle_calculator import calculate_angle
+# Support both package imports and direct script execution
+if __package__:
+    from .angle_calculator import calculate_angle
+else:
+    from angle_calculator import calculate_angle
 
 
 # Calculate a joint angle using 3D world landmarks
