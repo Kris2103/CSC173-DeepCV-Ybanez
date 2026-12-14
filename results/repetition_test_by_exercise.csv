@@ -1,3 +1,3 @@
- lmexercise,videos,manual_reps,predicted_reps,total_absolute_error,mean_absolute_error,count_agreement,exact_matches,exact_match_rate,total_frames,detected_frames,valid_frames,pose_detection_rate,valid_tracking_rate,processing_seconds,processing_fps
+exercise,videos,manual_reps,predicted_reps,total_absolute_error,mean_absolute_error,count_agreement,exact_matches,exact_match_rate,total_frames,detected_frames,valid_frames,pose_detection_rate,valid_tracking_rate,processing_seconds,processing_fps
 shoulder,6,73,30,43,7.166666666666667,0.410958904109589,0,0.0,2875,2788,2760,0.9697391304347827,0.96,90.46001530000103,31.78199771982536
 squat,6,86,79,7,1.1666666666666667,0.9186046511627907,1,0.16666666666666666,2751,2655,2655,0.965103598691385,0.965103598691385,83.92047979999916,32.781032789090744

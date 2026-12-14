@@ -1,3 +1,4 @@
+
 {
     "project": "Formly",
     "model_name": "Cleaned 3D MLP",
@@ -35,15 +36,33 @@
             "diagonal"
         ],
         "original_videos": 300,
+        "original_training_videos": 168,
+        "original_validation_videos": 48,
+        "original_testing_videos": 84,
         "excluded_training_videos": 10,
+        "excluded_testing_videos": 3,
+        "total_excluded_videos": 13,
         "training_videos": 158,
         "validation_videos": 48,
-        "testing_videos": 84,
+        "testing_videos": 81,
+        "total_retained_videos": 287,
         "training_participants": 14,
         "validation_participants": 4,
         "testing_participants": 7,
-        "split_method": "Subject-based splitting",
-        "cleaning_method": "Removed exact duplicate training recordings with conflicting quality labels"
+        "split_method": "Subject-based splitting using dataset participant identifiers",
+        "cleaning_method": "Removed exact duplicate training recordings with conflicting quality labels and excluded testing recordings that duplicated training recordings before test evaluation",
+        "duplicate_audit": {
+            "method": "SHA-256 file hashing",
+            "audited_videos": 300,
+            "duplicate_groups": 8,
+            "duplicate_records": 16,
+            "conflicting_label_groups": 6,
+            "cross_split_duplicate_groups": 3,
+            "excluded_training_records": 10,
+            "excluded_testing_records": 3,
+            "model_retrained_after_test_cleaning": false,
+            "limitations": "Exact hashing detects byte-identical recordings only. One retained training recording has a conflicting label with an excluded testing recording. Participant identifiers do not guarantee actual participant independence."
+        }
     },
     "feature_extraction": {
         "pose_estimator": "MediaPipe Pose Landmarker",
@@ -124,6 +143,7 @@
     },
     "classification": {
         "threshold": 0.5,
+        "positive_class": 1,
         "class_labels": {
             "0": "Good Form",
             "1": "Bad Form"
@@ -154,22 +174,231 @@
         "agreement_percentage": 100.0,
         "maximum_preprocessing_difference": 0.0,
         "maximum_probability_difference": 1.1920928955078125e-07,
-        "mean_probability_difference": 2.4990489677634287e-08
+        "mean_probability_difference": 2.4990489677634287e-08,
+        "description": "Agreement between TensorFlow/Keras and NumPy inference on validation features, not classification accuracy"
     },
     "model_selection": {
         "primary_criterion": "Highest validation F1-score",
         "secondary_criterion": "Lowest validation loss",
         "total_experiments": 8
     },
-    "testing_status": "Not yet evaluated",
+    "testing_status": "Completed",
+    "testing_results": {
+        "evaluation_method": "Held-out testing partition using offline whole-video feature extraction and the fixed trained model",
+        "original_samples": 84,
+        "excluded_samples": 3,
+        "total_predictions": 81,
+        "good_form_samples": 41,
+        "bad_form_samples": 40,
+        "correct_predictions": 47,
+        "incorrect_predictions": 34,
+        "accuracy": 0.5802469135802469,
+        "precision": 0.5681818181818182,
+        "recall": 0.625,
+        "f1_score": 0.5952380952380952,
+        "majority_class_baseline_accuracy": 0.5061728395061729,
+        "confusion_matrix": [
+            [
+                22,
+                19
+            ],
+            [
+                15,
+                25
+            ]
+        ],
+        "confusion_matrix_labels": [
+            "Good Form",
+            "Bad Form"
+        ],
+        "model_retrained": false,
+        "preprocessing_refitted": false,
+        "threshold_adjusted": false,
+        "performance_by_exercise": {
+            "shoulder": {
+                "samples": 42,
+                "correct": 21,
+                "incorrect": 21,
+                "accuracy": 0.5,
+                "precision": 0.5,
+                "recall": 0.5238095238095238,
+                "f1_score": 0.5116279069767442,
+                "confusion_matrix": [
+                    [10, 11],
+                    [10, 11]
+                ]
+            },
+            "squat": {
+                "samples": 39,
+                "correct": 26,
+                "incorrect": 13,
+                "accuracy": 0.6666666666666666,
+                "precision": 0.6363636363636364,
+                "recall": 0.7368421052631579,
+                "f1_score": 0.6829268292682926,
+                "confusion_matrix": [
+                    [12, 8],
+                    [5, 14]
+                ]
+            }
+        },
+        "performance_by_camera_view": {
+            "diagonal": {
+                "samples": 28,
+                "correct": 17,
+                "incorrect": 11,
+                "accuracy": 0.6071428571428571,
+                "precision": 0.6153846153846154,
+                "recall": 0.5714285714285714,
+                "f1_score": 0.5925925925925927,
+                "confusion_matrix": [
+                    [9, 5],
+                    [6, 8]
+                ]
+            },
+            "front": {
+                "samples": 28,
+                "correct": 17,
+                "incorrect": 11,
+                "accuracy": 0.6071428571428571,
+                "precision": 0.5882352941176471,
+                "recall": 0.7142857142857143,
+                "f1_score": 0.6451612903225806,
+                "confusion_matrix": [
+                    [7, 7],
+                    [4, 10]
+                ]
+            },
+            "side": {
+                "samples": 25,
+                "correct": 13,
+                "incorrect": 12,
+                "accuracy": 0.52,
+                "precision": 0.5,
+                "recall": 0.5833333333333334,
+                "f1_score": 0.5384615384615384,
+                "confusion_matrix": [
+                    [6, 7],
+                    [5, 7]
+                ]
+            }
+        }
+    },
+    "application_integration": {
+        "supported_modes": [
+            "Webcam",
+            "Recorded video"
+        ],
+        "posture_feedback": "Rule-based joint angle analysis",
+        "repetition_counting": "Independent movement stage analysis and repetition counter",
+        "recorded_video_classification": "Whole-video statistical features classified after uninterrupted video completion",
+        "live_classification": {
+            "status": "Experimental",
+            "target_sampling_fps": 10,
+            "nominal_window_seconds": 10,
+            "maximum_window_samples": 100,
+            "minimum_usable_samples": 50,
+            "prediction_update_interval_seconds": 1,
+            "independently_evaluated": false
+        },
+        "feature_sampling": "Scheduled sampling intervals without duplicating unavailable frames",
+        "offline_feature_parity_verified": false,
+        "integration_note": "The application performs pose estimation on every processed frame, while offline feature extraction performs pose estimation on sampled frames. Live classification uses rolling features rather than whole-video features."
+    },
+    "system_evaluation": {
+        "repetition_counting": {
+            "evaluation_method": "Headless evaluation on 12 selected held-out videos, covering all exercise, quality label and camera view combinations",
+            "reference_method": "Manual repetition counting by one observer before automated evaluation",
+            "count_agreement_definition": "Maximum of zero and one minus total absolute count error divided by total manual repetitions",
+            "videos": 12,
+            "manual_reps": 159,
+            "predicted_reps": 109,
+            "total_absolute_error": 50,
+            "mean_absolute_error": 4.166666666666667,
+            "count_agreement": 0.6855345911949686,
+            "exact_matches": 1,
+            "exact_match_rate": 0.08333333333333333,
+            "total_frames": 5626,
+            "detected_frames": 5443,
+            "valid_frames": 5415,
+            "pose_detection_rate": 0.9674724493423391,
+            "valid_tracking_rate": 0.9624955563455385,
+            "processing_seconds": 174.3804951000002,
+            "processing_fps": 32.262782582270546,
+            "performance_by_exercise": {
+                "shoulder": {
+                    "videos": 6,
+                    "manual_reps": 73,
+                    "predicted_reps": 30,
+                    "total_absolute_error": 43,
+                    "mean_absolute_error": 7.166666666666667,
+                    "count_agreement": 0.410958904109589,
+                    "exact_matches": 0,
+                    "exact_match_rate": 0.0,
+                    "total_frames": 2875,
+                    "detected_frames": 2788,
+                    "valid_frames": 2760,
+                    "pose_detection_rate": 0.9697391304347827,
+                    "valid_tracking_rate": 0.96,
+                    "processing_seconds": 90.46001530000103,
+                    "processing_fps": 31.78199771982536
+                },
+                "squat": {
+                    "videos": 6,
+                    "manual_reps": 86,
+                    "predicted_reps": 79,
+                    "total_absolute_error": 7,
+                    "mean_absolute_error": 1.1666666666666667,
+                    "count_agreement": 0.9186046511627907,
+                    "exact_matches": 1,
+                    "exact_match_rate": 0.16666666666666666,
+                    "total_frames": 2751,
+                    "detected_frames": 2655,
+                    "valid_frames": 2655,
+                    "pose_detection_rate": 0.965103598691385,
+                    "valid_tracking_rate": 0.965103598691385,
+                    "processing_seconds": 83.92047979999916,
+                    "processing_fps": 32.781032789090744
+                }
+            }
+        },
+        "regression_testing": {
+            "total_tests": 53,
+            "passed_tests": 53,
+            "failed_tests": 0,
+            "python_version": "3.13.7",
+            "dependency_check": "Passed",
+            "compilation_check": "Passed"
+        }
+    },
+    "evaluation_artifacts": {
+        "classification_metrics": "results/test_metrics.csv",
+        "classification_by_exercise": "results/test_performance_by_exercise.csv",
+        "classification_by_camera_view": "results/test_performance_by_camera_view.csv",
+        "repetition_metrics": "results/repetition_test_metrics.csv",
+        "repetition_by_exercise": "results/repetition_test_by_exercise.csv",
+        "figures_directory": "results/figures"
+    },
     "limitations": [
-        "Limited number of training and validation participants",
-        "Moderate validation classification performance",
-        "Performance varies across camera views",
+        "Limited number of training, validation and testing participant identifiers",
+        "Limited independent classification performance",
+        "Performance varies across exercises and camera views",
+        "The classifier incorrectly identified 15 of 40 bad-form testing videos as good form",
+        "Exact duplicate detection does not identify all possible near-duplicate recordings or labeling errors",
+        "Dataset participant identifiers do not guarantee actual participant independence",
+        "One retained training recording has a conflicting label with an excluded testing recording",
         "3D landmarks are estimated rather than measured",
         "Model trained on whole-video statistical features",
         "Live movement windows require separate evaluation",
+        "Exact feature parity between the application and offline extraction pipeline has not been established",
+        "Live feature windows approximate ten seconds and may cover a longer period at lower sampling rates",
         "Repeated validation-based model selection may introduce bias",
+        "Shoulder press repetition counting substantially undercounts repetitions on held-out videos",
+        "Manual repetition references were provided by one observer",
+        "Count agreement measures aggregate counting error rather than individual repetition detection accuracy",
+        "Pose detection rate measures landmark availability rather than landmark localization accuracy",
+        "Headless processing speed excludes graphical interface rendering and MLP inference",
+        "Rule-based feedback checks selected joint angle conditions rather than comprehensive exercise technique",
         "Not intended as a standalone exercise safety assessment"
     ]
 }
