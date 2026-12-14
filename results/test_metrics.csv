@@ -1,0 +1,2 @@
+samples,correct,incorrect,accuracy,precision,recall,f1_score,tn,fp,fn,tp
+81,47,34,0.5802469135802469,0.5681818181818182,0.625,0.5952380952380952,22,19,15,25

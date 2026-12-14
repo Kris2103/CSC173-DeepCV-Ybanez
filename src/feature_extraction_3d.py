@@ -319,7 +319,7 @@ def main():
 
     parser.add_argument(
         "--split",
-        choices=["training", "validation", "development"],
+        choices=["training", "validation", "testing", "development"],
         default="development"
     )
 
@@ -327,7 +327,7 @@ def main():
 
     records = load_dataset()
 
-    # Keep the testing set reserved for final evaluation
+    # Select videos based on the requested dataset split
     if args.sample:
         records = select_samples(records)
         output_name = "sample_3d_features"

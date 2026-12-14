@@ -1,0 +1,2 @@
+videos,manual_reps,predicted_reps,total_absolute_error,mean_absolute_error,count_agreement,exact_matches,exact_match_rate,total_frames,detected_frames,valid_frames,pose_detection_rate,valid_tracking_rate,processing_seconds,processing_fps
+12,159,109,50,4.166666666666667,0.6855345911949686,1,0.08333333333333333,5626,5443,5415,0.9674724493423391,0.9624955563455385,174.3804951000002,32.262782582270546
